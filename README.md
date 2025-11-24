@@ -63,77 +63,67 @@ project_root/
 
 1. Clone the repository:
 
-git clone https://github.com/yourusername/rag-cardiology-chatbot.git
-cd rag-cardiology-chatbot
-Create and activate a virtual environment:
+- git clone https://github.com/yourusername/rag-cardiology-chatbot.git
+- cd rag-cardiology-chatbot
+- Create and activate a virtual environment:
+- python -m venv venv
+- venv\Scripts\activate
 
-python -m venv venv
-venv\Scripts\activate
+**Install dependencies:**
 
-
-Install dependencies:
-
-pip install -r requirements.txt
-Add environment variables:
-
-Create a .env file in the root directory:
+- pip install -r requirements.txt
+- Add environment variables:
+- Create a .env file in the root directory:
 
 GOOGLE_API_KEY=your_google_api_key_here
-Usage
+**Usage**
+
 Ingest PDF and create chunks:
 
 python utils/pdf_ingest.py
 Run the Streamlit app:
-
 streamlit run app.py
+
 Open the app in your browser at http://localhost:8501
-
 Enter a cardiology question.
-
 Choose Concise or Detailed response.
-
 Click Search to get answers.
 
-Dependencies
+**Dependencies**
+
 Streamlit
-
 LangChain
-
 FAISS
-
 pypdf
-
 numpy
 python-dotenv
 
-How it works
+**How it works**
+
 PDF Processing: Extracts text, cleans, and chunks it into overlapping segments.
 
 Vectorization: Embeds chunks using OpenAI embeddings (text-embedding-3-large).
 
 FAISS Indexing: Stores embeddings for efficient similarity search.
 
-RAG Query:
+**RAG Query:**
 
 Retrieves relevant chunks based on query similarity.
-
 If similarity is low, performs web search.
-
 Uses LLM (gemini-2.5-flash) to generate the final answer with the requested format.
 
-Response Modes:
+**Response Modes:**
 
 Concise: 4–6 sentence paragraphs.
-
 Detailed: Structured sections with bullet points.
 
-License
+**License**
+
 MIT License © 2025 Baguthu Mahendra
 
 Notes
 Ensure GOOGLE_API_KEY is valid for web search and LLM API access.
-
 PDF and FAISS index should be preprocessed before running queries.
-
 Adjust CHUNK_SIZE and CHUNK_OVERLAP in config/config.py for optimal retrieval performance.
+
 
