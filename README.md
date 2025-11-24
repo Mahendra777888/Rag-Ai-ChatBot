@@ -22,22 +22,39 @@ It first searches a **Clinical Cardiology PDF** and, if necessary, falls back to
 
 project_root/
 │
+
 ├── app.py # Streamlit web app
+
 ├── config/
+
 │ └── config.py # Configuration settings
+
 ├── models/
+
 │ ├── llm.py # LLM wrapper
+
 │ └── embeddings.py # Embedding model
+
 ├── utils/
+
 │ ├── pdf_ingest.py # PDF text extraction and chunking
+
 │ ├── rag_chain.py # RAG integration pipeline
+
 │ ├── rag.py # FAISS vector store and retrieval
+
 │ └── web_search.py # Web search integration
+
 ├── data/
+
 │ └── Clinical_Cardiology.pdf
+
 ├── artifacts/
+
 │ ├── chunks.jsonl # Chunked PDF data
+
 │ └── vectors.faiss # FAISS index
+
 └── README.md
 
 ---
@@ -119,3 +136,4 @@ Ensure GOOGLE_API_KEY is valid for web search and LLM API access.
 PDF and FAISS index should be preprocessed before running queries.
 
 Adjust CHUNK_SIZE and CHUNK_OVERLAP in config/config.py for optimal retrieval performance.
+
