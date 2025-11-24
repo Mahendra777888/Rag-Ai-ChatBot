@@ -76,6 +76,7 @@ project_root/
 - Create a .env file in the root directory:
 
 GOOGLE_API_KEY=your_google_api_key_here
+
 **Usage**
 
 Ingest PDF and create chunks:
@@ -125,5 +126,6 @@ Notes
 Ensure GOOGLE_API_KEY is valid for web search and LLM API access.
 PDF and FAISS index should be preprocessed before running queries.
 Adjust CHUNK_SIZE and CHUNK_OVERLAP in config/config.py for optimal retrieval performance.
+
 
 
